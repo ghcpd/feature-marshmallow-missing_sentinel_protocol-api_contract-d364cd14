@@ -390,6 +390,9 @@ class Field(typing.Generic[_InternalT]):
             return None
 
         output = self._deserialize(value, attr, data, **kwargs)
+        if is_missing(output):
+            _miss = self.load_default
+            return _miss() if callable(_miss) else _miss
         # Apply validators
         self._validate(output)
 

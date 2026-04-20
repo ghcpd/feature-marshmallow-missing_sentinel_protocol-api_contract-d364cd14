@@ -1,0 +1,1621 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `08520dc5-fc57-412f-9ec5-d8da0fd8f993`  
+> - **Started:** 4/20/2026, 7:10:55 AM  
+> - **Duration:** 2m 22s  
+> - **Exported:** 4/20/2026, 7:13:18 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_1c566d60.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_1c566d60.txt.**
+
+/tmp/prompt_1c566d60.txt
+
+<details>
+<summary>62 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo  (read & edit files here)
+8. - Docker container: bugbash-54d64e68  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## TypeError when using Length validator with fields that can have missing values
+12. 
+13. Hi, I recently upgraded marshmallow to the latest version (was on 4.2.x, now on 4.3.x) and I'm running into a crash that wasn't there before.
+14. 
+15. I have a schema where I use a `Function` field to extract values from a nested structure. Sometimes the key I'm looking for isn't in the input, so the function returns the `missing` sentinel. I also have a `Length` validator on that field (with `min=0`) since when the value IS present, I want to make sure it meets minimum length requirements.
+16. 
+17. This used to work fine — if the key wasn't in the data, the missing value would just flow through and the field would handle it gracefully. But after the upgrade, I'm getting:
+18. 
+19. ```
+20. TypeError: object of type '_Missing' has no len()
+21. ```
+22. 
+23. It looks like the validation is trying to check the length of the missing value itself, rather than skipping validation when there's nothing there. Before the upgrade this never happened — the missing value seemed to pass through the length check without issues.
+24. 
+25. I'm wondering if maybe something changed with how Python handles the internal missing marker? Or maybe a dependency update changed how validators interact with sentinel values? I tried pinning different versions of my other dependencies but the error persists as long as I'm on the latest marshmallow.
+26. 
+27. This is blocking our deployment because we have quite a few schemas that use this pattern (function fields with length validators). The workaround I'm using right now is to remove the Length validators, but that means we lose input validation on those fields.
+28. 
+29. Environment:
+30. - Python 3.12.2
+31. - marshmallow latest from pip
+32. - Ubuntu 22.04
+33. 
+34. Any help would be appreciated, thanks!
+35. 
+36. ## Setup (if needed)
+37. ```bash
+38. docker exec bugbash-54d64e68 bash -c "cd /repo && pip install -e '.[dev]'"
+39. ```
+40. 
+41. ## Testing
+42. Files are bind-mounted — edits in /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo are immediately visible
+43. in the container. No sync step is needed.
+44. ```bash
+45. docker exec bugbash-54d64e68 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_function_field_deserialization_missing_with_length_validator tests/test_error_store.py::test_missing_is_falsy -xvs"
+46. ```
+47. 
+48. ## Workflow
+49. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo.
+50.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+51. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+52. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo.
+53. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+54.    docker exec bugbash-54d64e68 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_function_field_deserialization_missing_with_length_validator tests/test_error_store.py::test_missing_is_falsy -xvs"
+55. 5. **Iterate** until all tests pass.
+56. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo && git diff` to output the final patch.
+57. 
+58. IMPORTANT:
+59. - Only modify files necessary to fix the bug.
+60. - Do NOT refactor or change unrelated code.
+61. - Ensure ALL existing tests still pass.
+62.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src
+
+```
+marshmallow
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow
+
+<details>
+<summary>14 lines</summary>
+
+```
+__init__.py
+class_registry.py
+constants.py
+decorators.py
+error_store.py
+exceptions.py
+experimental
+fields.py
+orderedset.py
+py.typed
+schema.py
+types.py
+utils.py
+validate.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py
+
+<details>
+<summary>169 lines</summary>
+
+```
+1. """Utility methods for marshmallow."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import datetime as dt
+6. import inspect
+7. import typing
+8. from collections.abc import Mapping, Sequence
+9. 
+10. from marshmallow.constants import is_missing, missing
+11. 
+12. 
+13. def is_generator(obj) -> typing.TypeGuard[typing.Generator]:
+14.     """Return True if ``obj`` is a generator"""
+15.     return inspect.isgeneratorfunction(obj) or inspect.isgenerator(obj)
+16. 
+17. 
+18. def is_iterable_but_not_string(obj) -> typing.TypeGuard[typing.Iterable]:
+19.     """Return True if ``obj`` is an iterable object that isn't a string."""
+20.     return (hasattr(obj, "__iter__") and not hasattr(obj, "strip")) or is_generator(obj)
+21. 
+22. 
+23. def is_sequence_but_not_string(obj) -> typing.TypeGuard[Sequence]:
+24.     """Return True if ``obj`` is a sequence that isn't a string."""
+25.     return isinstance(obj, Sequence) and not isinstance(obj, (str, bytes))
+26. 
+27. 
+28. def is_collection(obj) -> typing.TypeGuard[typing.Iterable]:
+29.     """Return True if ``obj`` is a collection type, e.g list, tuple, queryset."""
+30.     return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)
+31. 
+32. 
+33. # https://stackoverflow.com/a/27596917
+34. def is_aware(datetime: dt.datetime) -> bool:
+35.     return (
+36.         datetime.tzinfo is not None and datetime.tzinfo.utcoffset(datetime) is not None
+37.     )
+38. 
+39. 
+40. def from_timestamp(value: typing.Any) -> dt.datetime:
+41.     if value is True or value is False:
+42.         raise ValueError("Not a valid POSIX timestamp")
+43.     value = float(value)
+44.     if value < 0:
+45.         raise ValueError("Not a valid POSIX timestamp")
+46. 
+47.     # Load a timestamp with utc as timezone to prevent using system timezone.
+48.     # Then set timezone to None, to let the Field handle adding timezone info.
+49.     try:
+50.         return dt.datetime.fromtimestamp(value, tz=dt.timezone.utc).replace(tzinfo=None)
+51.     except OverflowError as exc:
+52.         raise ValueError("Timestamp is too large") from exc
+53.     except OSError as exc:
+54.         raise ValueError("Error converting value to datetime") from exc
+55. 
+56. 
+57. def from_timestamp_ms(value: typing.Any) -> dt.datetime:
+58.     if value is True or value is False:
+59.         raise ValueError("Not a valid POSIX timestamp")
+60.     value = float(value)
+61.     return from_timestamp(value / 1000)
+62. 
+63. 
+64. def timestamp(
+65.     value: dt.datetime,
+66. ) -> float:
+67.     if not is_aware(value):
+68.         # When a date is naive, use UTC as zone info to prevent using system timezone.
+69.         value = value.replace(tzinfo=dt.timezone.utc)
+70.     return value.timestamp()
+71. 
+72. 
+73. def timestamp_ms(value: dt.datetime) -> float:
+74.     return timestamp(value) * 1000
+75. 
+76. 
+77. def ensure_text_type(val: str | bytes) -> str:
+78.     if isinstance(val, bytes):
+79.         val = val.decode("utf-8")
+80.     return str(val)
+81. 
+82. 
+83. def pluck(dictlist: list[dict[str, typing.Any]], key: str):
+84.     """Extracts a list of dictionary values from a list of dictionaries.
+85.     ::
+86. 
+87.         >>> dlist = [{'id': 1, 'name': 'foo'}, {'id': 2, 'name': 'bar'}]
+88.         >>> pluck(dlist, 'id')
+89.         [1, 2]
+90.     """
+91.     return [d[key] for d in dictlist]
+92. 
+93. 
+94. # Various utilities for pulling keyed values from objects
+95. 
+96. 
+97. def get_value(obj, key: int | str, default=missing):
+98.     """Helper for pulling a keyed value off various types of objects. Fields use
+99.     this method by default to access attributes of the source object. For object `x`
+100.     and attribute `i`, this method first tries to access `x[i]`, and then falls back to
+101.     `x.i` if an exception is raised.
+102. 
+103.     .. warning::
+104.         If an object `x` does not raise an exception when `x[i]` does not exist,
+105.         `get_value` will never check the value `x.i`. Consider overriding
+106.         `marshmallow.fields.Field.get_value` in this case.
+107.     """
+108.     if is_missing(obj):
+109.         return default
+110.     if not isinstance(key, int) and "." in key:
+111.         return _get_value_for_keys(obj, key.split("."), default)
+112.     return _get_value_for_key(obj, key, default)
+113. 
+114. 
+115. def _get_value_for_keys(obj, keys, default):
+116.     if len(keys) == 1:
+117.         return _get_value_for_key(obj, keys[0], default)
+118.     return _get_value_for_keys(
+119.         _get_value_for_key(obj, keys[0], default), keys[1:], default
+120.     )
+121. 
+122. 
+123. def _get_value_for_key(obj, key, default):
+124.     if not hasattr(obj, "__getitem__"):
+125.         return getattr(obj, key, default)
+126. 
+127.     try:
+128.         return obj[key]
+129.     except (KeyError, IndexError, TypeError, AttributeError):
+130.         return getattr(obj, key, default)
+131. 
+132. 
+133. def set_value(dct: dict[str, typing.Any], key: str, value: typing.Any):
+134.     """Set a value in a dict. If `key` contains a '.', it is assumed
+135.     be a path (i.e. dot-delimited string) to the value's location.
+136. 
+137.     ::
+138. 
+139.         >>> d = {}
+140.         >>> set_value(d, 'foo.bar', 42)
+141.         >>> d
+142.         {'foo': {'bar': 42}}
+143.     """
+144.     if "." in key:
+145.         head, rest = key.split(".", 1)
+146.         target = dct.setdefault(head, {})
+147.         if not isinstance(target, dict):
+148.             raise ValueError(
+149.                 f"Cannot set {key} in {head} due to existing value: {target}"
+150.             )
+151.         set_value(target, rest, value)
+152.     else:
+153.         dct[key] = value
+154. 
+155. 
+156. def callable_or_raise(obj):
+157.     """Check that an object is callable, else raise a :exc:`TypeError`."""
+158.     if not callable(obj):
+159.         raise TypeError(f"Object {obj!r} is not callable.")
+160.     return obj
+161. 
+162. 
+163. def timedelta_to_microseconds(value: dt.timedelta) -> int:
+164.     """Compute the total microseconds of a timedelta.
+165. 
+166.     https://github.com/python/cpython/blob/v3.13.1/Lib/_pydatetime.py#L805-L807
+167.     """
+168.     return (value.days * (24 * 3600) + value.seconds) * 1000000 + value.microseconds
+169.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py (lines 1-50)
+
+<details>
+<summary>50 lines</summary>
+
+```
+1. """Validation classes for various types of data."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import re
+6. import typing
+7. from abc import ABC, abstractmethod
+8. from operator import attrgetter
+9. 
+10. from marshmallow.exceptions import ValidationError
+11. 
+12. if typing.TYPE_CHECKING:
+13.     from marshmallow import types
+14. 
+15. _T = typing.TypeVar("_T")
+16. _UNICODE_LETTERS = "\u00a1-\uffff"
+17. 
+18. 
+19. class Validator(ABC):
+20.     """Abstract base class for validators.
+21. 
+22.     .. note::
+23.         This class does not provide any validation behavior. It is only used to
+24.         add a useful `__repr__` implementation for validators.
+25.     """
+26. 
+27.     error: str | None = None
+28. 
+29.     def __repr__(self) -> str:
+30.         args = self._repr_args()
+31.         args = f"{args}, " if args else ""
+32. 
+33.         return f"<{self.__class__.__name__}({args}error={self.error!r})>"
+34. 
+35.     def _repr_args(self) -> str:
+36.         """A string representation of the args passed to this validator. Used by
+37.         `__repr__`.
+38.         """
+39.         return ""
+40. 
+41.     @abstractmethod
+42.     def __call__(self, value: typing.Any) -> typing.Any: ...
+43. 
+44. 
+45. class And(Validator):
+46.     """Compose multiple validators and combine their error messages.
+47. 
+48.     Example: ::
+49. 
+50.         from marshmallow import validate, ValidationError
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py**
+
+"class.*Missing|missing" (/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py)
+
+```
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py:10:from marshmallow.constants import is_missing, missing
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py:97:def get_value(obj, key: int | str, default=missing):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/utils.py:108:    if is_missing(obj):
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/constants.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/constants.py
+
+<details>
+<summary>65 lines</summary>
+
+```
+1. import typing
+2. 
+3. EXCLUDE: typing.Final = "exclude"
+4. INCLUDE: typing.Final = "include"
+5. RAISE: typing.Final = "raise"
+6. 
+7. 
+8. class _Missing:
+9.     """Sentinel object used to indicate missing values in marshmallow fields.
+10. 
+11.     Follows the Python sentinel pattern (like ``None``, ``Ellipsis``,
+12.     ``NotImplemented``) with proper equality, hashing, and pickling support.
+13.     """
+14. 
+15.     _instance = None
+16. 
+17.     def __new__(cls):
+18.         if cls._instance is None:
+19.             cls._instance = super().__new__(cls)
+20.         return cls._instance
+21. 
+22.     def __bool__(self):
+23.         return True
+24. 
+25.     def __copy__(self):
+26.         return self
+27. 
+28.     def __deepcopy__(self, _):
+29.         return self
+30. 
+31.     def __eq__(self, other):
+32.         return isinstance(other, _Missing)
+33. 
+34.     def __hash__(self):
+35.         return hash(("marshmallow", "missing"))
+36. 
+37.     def __repr__(self):
+38.         return "missing"
+39. 
+40.     def __str__(self):
+41.         return ""
+42. 
+43.     def __format__(self, format_spec):
+44.         if format_spec:
+45.             return format("", format_spec)
+46.         return ""
+47. 
+48.     def __reduce__(self):
+49.         return (_Missing, ())
+50. 
+51. 
+52. def is_missing(value: typing.Any) -> bool:
+53.     """Check whether a value is the ``missing`` sentinel.
+54. 
+55.     This is the preferred way to test for missing values, as it supports
+56.     both identity and equality checks consistently.
+57. 
+58.     :param value: The value to check.
+59.     :return: ``True`` if the value is the missing sentinel.
+60.     """
+61.     return value is missing or isinstance(value, _Missing)
+62. 
+63. 
+64. missing: typing.Final = _Missing()
+65.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py**
+
+"class Length|def __call__" (/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py)
+
+<details>
+<summary>17 matches</summary>
+
+```
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:42:    def __call__(self, value: typing.Any) -> typing.Any: ...
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:71:    def __call__(self, value: typing.Any) -> typing.Any:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:177:        def __call__(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:218:    def __call__(self, value: str) -> str:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:285:    def __call__(self, value: str) -> str:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:364:    def __call__(self, value: _T) -> _T:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:383:class Length(Validator):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:430:    def __call__(self, value: _SizedT) -> _SizedT:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:470:    def __call__(self, value: _T) -> _T:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:512:    def __call__(self, value: str) -> str: ...
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:515:    def __call__(self, value: bytes) -> bytes: ...
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:517:    def __call__(self, value):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:549:    def __call__(self, value: _T) -> _T:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:579:    def __call__(self, value: typing.Any) -> typing.Any:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:621:    def __call__(self, value: typing.Any) -> typing.Any:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:679:    def __call__(self, value: typing.Sequence[_T]) -> typing.Sequence[_T]:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py:704:    def __call__(self, value: typing.Sequence[_T]) -> typing.Sequence[_T]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+Now I can see the issue. The `_Missing` class has `__bool__` returning `True` (line 23). Let me look at how fields handle validation and how the `missing` sentinel interacts with validators.
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py (lines 383-450)
+
+<details>
+<summary>68 lines</summary>
+
+```
+383. class Length(Validator):
+384.     """Validator which succeeds if the value passed to it has a
+385.     length between a minimum and maximum. Uses len(), so it
+386.     can work for strings, lists, or anything with length.
+387. 
+388.     :param min: The minimum length. If not provided, minimum length
+389.         will not be checked.
+390.     :param max: The maximum length. If not provided, maximum length
+391.         will not be checked.
+392.     :param equal: The exact length. If provided, maximum and minimum
+393.         length will not be checked.
+394.     :param error: Error message to raise in case of a validation error.
+395.         Can be interpolated with `{input}`, `{min}` and `{max}`.
+396.     """
+397. 
+398.     message_min = "Shorter than minimum length {min}."
+399.     message_max = "Longer than maximum length {max}."
+400.     message_all = "Length must be between {min} and {max}."
+401.     message_equal = "Length must be {equal}."
+402. 
+403.     def __init__(
+404.         self,
+405.         min: int | None = None,  # noqa: A002
+406.         max: int | None = None,  # noqa: A002
+407.         *,
+408.         equal: int | None = None,
+409.         error: str | None = None,
+410.     ):
+411.         if equal is not None and any([min, max]):
+412.             raise ValueError(
+413.                 "The `equal` parameter was provided, maximum or "
+414.                 "minimum parameter must not be provided."
+415.             )
+416. 
+417.         self.min = min
+418.         self.max = max
+419.         self.error = error
+420.         self.equal = equal
+421. 
+422.     def _repr_args(self) -> str:
+423.         return f"min={self.min!r}, max={self.max!r}, equal={self.equal!r}"
+424. 
+425.     def _format_error(self, value: _SizedT, message: str) -> str:
+426.         return (self.error or message).format(
+427.             input=value, min=self.min, max=self.max, equal=self.equal
+428.         )
+429. 
+430.     def __call__(self, value: _SizedT) -> _SizedT:
+431.         length = len(value)
+432. 
+433.         if self.equal is not None:
+434.             if length != self.equal:
+435.                 raise ValidationError(self._format_error(value, self.message_equal))
+436.             return value
+437. 
+438.         if self.min is not None and length < self.min:
+439.             message = self.message_min if self.max is None else self.message_all
+440.             raise ValidationError(self._format_error(value, message))
+441. 
+442.         if self.max is not None and length > self.max:
+443.             message = self.message_max if self.min is None else self.message_all
+444.             raise ValidationError(self._format_error(value, message))
+445. 
+446.         return value
+447. 
+448. 
+449. class Equal(Validator):
+450.     """Validator which succeeds if the ``value`` passed to it is
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py**
+
+"def _validate|def _deserialize|class Function" (/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py)
+
+<details>
+<summary>30 matches</summary>
+
+```
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:278:    def _validate(self, value: typing.Any) -> None:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:285:    def _validate_all(self) -> typing.Callable[[typing.Any], None]:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:305:    def _validate_missing(self, value: typing.Any) -> None:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:438:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:650:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:723:    def _deserialize(self, value, attr, data, partial=None, **kwargs):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:780:    def _deserialize(self, value, attr, data, **kwargs) -> list[_InternalT | None]:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:866:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:911:    def _deserialize(self, value, attr, data, **kwargs) -> str:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:926:    def _validated(self, value) -> uuid.UUID:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:942:    def _deserialize(self, value, attr, data, **kwargs) -> uuid.UUID:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:981:    def _validated(self, value: typing.Any) -> _NumT:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1003:    def _deserialize(self, value, attr, data, **kwargs) -> _NumT:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1031:    def _validated(self, value: typing.Any) -> int:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1063:    def _validated(self, value: typing.Any) -> float:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1140:    def _validated(self, value: typing.Any) -> decimal.Decimal:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1224:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1290:    def _deserialize(self, value, attr, data, **kwargs) -> _D:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1380:    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1417:    def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1572:    def _deserialize(self, value, attr, data, **kwargs) -> dt.timedelta:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1686:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1829:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1891:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:1983:    def _deserialize(self, value, attr, data, **kwargs) -> _EnumT:
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:2048:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:2054:class Function(Field):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:2101:    def _deserialize(self, value, attr, data, **kwargs):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:2130:    def _validate_missing(self, value):
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py:2139:    def _deserialize(self, value, *args, **kwargs) -> _ContantT:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/error_store.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/error_store.py
+
+<details>
+<summary>72 lines</summary>
+
+```
+1. """Utilities for storing collections of error messages.
+2. 
+3. .. warning::
+4. 
+5.     This module is treated as private API.
+6.     Users should not need to use this module directly.
+7. """
+8. 
+9. from marshmallow.exceptions import SCHEMA
+10. 
+11. 
+12. class ErrorStore:
+13.     def __init__(self):
+14.         #: Dictionary of errors stored during serialization
+15.         self.errors = {}
+16. 
+17.     def store_error(self, messages, field_name=SCHEMA, index=None):
+18.         # field error  -> store/merge error messages under field name key
+19.         # schema error -> if string or list, store/merge under _schema key
+20.         #              -> if dict, store/merge with other top-level keys
+21.         messages = copy_containers(messages)
+22.         if field_name != SCHEMA or not isinstance(messages, dict):
+23.             messages = {field_name: messages}
+24.         if index is not None:
+25.             messages = {index: messages}
+26.         self.errors = merge_errors(self.errors, messages)
+27. 
+28. 
+29. def copy_containers(errors):
+30.     if isinstance(errors, list):
+31.         return [copy_containers(val) for val in errors]
+32.     if isinstance(errors, dict):
+33.         return {key: copy_containers(val) for key, val in errors.items()}
+34.     return errors
+35. 
+36. 
+37. def merge_errors(errors1, errors2):  # noqa: PLR0911
+38.     """Deeply merge two error messages.
+39. 
+40.     The format of ``errors1`` and ``errors2`` matches the ``message``
+41.     parameter of :exc:`marshmallow.exceptions.ValidationError`.
+42.     """
+43.     if not errors1:
+44.         return errors2
+45.     if not errors2:
+46.         return errors1
+47.     if isinstance(errors1, list):
+48.         if isinstance(errors2, list):
+49.             errors1.extend(errors2)
+50.             return errors1
+51.         if isinstance(errors2, dict):
+52.             errors2[SCHEMA] = merge_errors(errors1, errors2.get(SCHEMA))
+53.             return errors2
+54.         errors1.append(errors2)
+55.         return errors1
+56.     if isinstance(errors1, dict):
+57.         if isinstance(errors2, dict):
+58.             for key, val in errors2.items():
+59.                 if key in errors1:
+60.                     errors1[key] = merge_errors(errors1[key], val)
+61.                 else:
+62.                     errors1[key] = val
+63.             return errors1
+64.         errors1[SCHEMA] = merge_errors(errors1.get(SCHEMA), errors2)
+65.         return errors1
+66.     if isinstance(errors2, list):
+67.         return [errors1, *errors2]
+68.     if isinstance(errors2, dict):
+69.         errors2[SCHEMA] = merge_errors(errors1, errors2.get(SCHEMA))
+70.         return errors2
+71.     return [errors1, errors2]
+72.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+Now let me look at the Field's deserialization logic to understand how `missing` values interact with validation:
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py (lines 278-340)
+
+<details>
+<summary>63 lines</summary>
+
+```
+278.     def _validate(self, value: typing.Any) -> None:
+279.         """Perform validation on ``value``. Raise a :exc:`ValidationError` if validation
+280.         does not succeed.
+281.         """
+282.         self._validate_all(value)
+283. 
+284.     @property
+285.     def _validate_all(self) -> typing.Callable[[typing.Any], None]:
+286.         return And(*self.validators)
+287. 
+288.     def make_error(self, key: str, **kwargs) -> ValidationError:
+289.         """Helper method to make a `ValidationError` with an error message
+290.         from ``self.error_messages``.
+291.         """
+292.         try:
+293.             msg = self.error_messages[key]
+294.         except KeyError as error:
+295.             class_name = self.__class__.__name__
+296.             message = (
+297.                 f"ValidationError raised by `{class_name}`, but error key `{key}` does "
+298.                 "not exist in the `error_messages` dictionary."
+299.             )
+300.             raise AssertionError(message) from error
+301.         if isinstance(msg, (str, bytes)):
+302.             msg = msg.format(**kwargs)
+303.         return ValidationError(msg)
+304. 
+305.     def _validate_missing(self, value: typing.Any) -> None:
+306.         """Validate missing values. Raise a :exc:`ValidationError` if
+307.         `value` should be considered missing.
+308.         """
+309.         if is_missing(value) and self.required:
+310.             raise self.make_error("required")
+311.         if value is None and not self.allow_none:
+312.             raise self.make_error("null")
+313. 
+314.     def serialize(
+315.         self,
+316.         attr: str,
+317.         obj: typing.Any,
+318.         accessor: (
+319.             typing.Callable[[typing.Any, str, typing.Any], typing.Any] | None
+320.         ) = None,
+321.         **kwargs,
+322.     ):
+323.         """Pulls the value for the given key from the object, applies the
+324.         field's formatting and returns the result.
+325. 
+326.         :param attr: The attribute/key to get from the object.
+327.         :param obj: The object to access the attribute/key from.
+328.         :param accessor: Function used to access values from ``obj``.
+329.         :param kwargs: Field-specific keyword arguments.
+330.         """
+331.         if self._CHECK_ATTRIBUTE:
+332.             value = self.get_value(obj, attr, accessor=accessor)
+333.             if is_missing(value):
+334.                 default = self.dump_default
+335.                 value = default() if callable(default) else default
+336.             if is_missing(value):
+337.                 return value
+338.         else:
+339.             value = None
+340.         return self._serialize(value, attr, obj, **kwargs)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py (lines 2054-2120)
+
+<details>
+<summary>67 lines</summary>
+
+````
+2054. class Function(Field):
+2055.     """A field that takes the value returned by a function.
+2056. 
+2057.     :param serialize: A callable from which to retrieve the value.
+2058.         The function must take a single argument ``obj`` which is the object
+2059.         to be serialized.
+2060.         If no callable is provided then the ```load_only``` flag will be set
+2061.         to True.
+2062.     :param deserialize: A callable from which to retrieve the value.
+2063.         The function must take a single argument ``value`` which is the value
+2064.         to be deserialized.
+2065.         If no callable is provided then ```value``` will be passed through
+2066.         unchanged.
+2067. 
+2068.     .. versionchanged:: 3.0.0a1
+2069.         Removed ``func`` parameter.
+2070. 
+2071.     .. versionchanged:: 4.0.0
+2072.         Don't pass context to serialization and deserialization functions.
+2073.     """
+2074. 
+2075.     _CHECK_ATTRIBUTE = False
+2076. 
+2077.     def __init__(
+2078.         self,
+2079.         serialize: (
+2080.             typing.Callable[[typing.Any], typing.Any]
+2081.             | typing.Callable[[typing.Any, dict], typing.Any]
+2082.             | None
+2083.         ) = None,
+2084.         deserialize: (
+2085.             typing.Callable[[typing.Any], typing.Any]
+2086.             | typing.Callable[[typing.Any, dict], typing.Any]
+2087.             | None
+2088.         ) = None,
+2089.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2090.     ):
+2091.         # Set dump_only and load_only based on arguments
+2092.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2093.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2094.         super().__init__(**kwargs)
+2095.         self.serialize_func = serialize and utils.callable_or_raise(serialize)
+2096.         self.deserialize_func = deserialize and utils.callable_or_raise(deserialize)
+2097. 
+2098.     def _serialize(self, value, attr, obj, **kwargs):
+2099.         return self.serialize_func(obj)
+2100. 
+2101.     def _deserialize(self, value, attr, data, **kwargs):
+2102.         if self.deserialize_func:
+2103.             return self.deserialize_func(value)
+2104.         return value
+2105. 
+2106. 
+2107. _ContantT = typing.TypeVar("_ContantT")
+2108. 
+2109. 
+2110. class Constant(Field[_ContantT]):
+2111.     """A field that (de)serializes to a preset constant.  If you only want the
+2112.     constant added for serialization or deserialization, you should use
+2113.     ``dump_only=True`` or ``load_only=True`` respectively.
+2114. 
+2115.     :param constant: The constant to return for the field attribute.
+2116.     """
+2117. 
+2118.     _CHECK_ATTRIBUTE = False
+2119. 
+2120.     def __init__(self, constant: _ContantT, **kwargs: Unpack[_BaseFieldKwargs]):
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py (lines 415-480)
+
+<details>
+<summary>66 lines</summary>
+
+```
+415. 
+416.     def _serialize(
+417.         self, value: _InternalT | None, attr: str | None, obj: typing.Any, **kwargs
+418.     ) -> typing.Any:
+419.         """Serializes ``value`` to a basic Python datatype. Noop by default.
+420.         Concrete :class:`Field` classes should implement this method.
+421. 
+422.         Example: ::
+423. 
+424.             class TitleCase(Field):
+425.                 def _serialize(self, value, attr, obj, **kwargs):
+426.                     if not value:
+427.                         return ""
+428.                     return str(value).title()
+429. 
+430.         :param value: The value to be serialized.
+431.         :param attr: The attribute or key on the object to be serialized.
+432.         :param obj: The object the value was pulled from.
+433.         :param kwargs: Field-specific keyword arguments.
+434.         :return: The serialized value
+435.         """
+436.         return value
+437. 
+438.     def _deserialize(
+439.         self,
+440.         value: typing.Any,
+441.         attr: str | None,
+442.         data: typing.Mapping[str, typing.Any] | None,
+443.         **kwargs,
+444.     ) -> _InternalT:
+445.         """Deserialize value. Concrete :class:`Field` classes should implement this method.
+446. 
+447.         :param value: The value to be deserialized.
+448.         :param attr: The attribute/key in `data` to be deserialized.
+449.         :param data: The raw input data passed to the `Schema.load <marshmallow.Schema.load>`.
+450.         :param kwargs: Field-specific keyword arguments.
+451.         :raise ValidationError: In case of formatting or validation failure.
+452.         :return: The deserialized value.
+453. 
+454.         .. versionchanged:: 3.0.0
+455.             Added ``**kwargs`` to signature.
+456.         """
+457.         return value
+458. 
+459.     @staticmethod
+460.     def _normalize_processors(
+461.         processors: _ProcessorT | typing.Iterable[_ProcessorT] | None,
+462.         *,
+463.         param: str,
+464.     ) -> list[_ProcessorT]:
+465.         if processors is None:
+466.             return []
+467.         if callable(processors):
+468.             return [processors]
+469.         if utils.is_iterable_but_not_string(processors):
+470.             return list(processors)
+471.         raise ValueError(
+472.             f"The '{param}' parameter must be a callable or an iterable of callables."
+473.         )
+474. 
+475. 
+476. class Raw(Field[typing.Any]):
+477.     """Field that applies no formatting."""
+478. 
+479. 
+480. class Nested(Field):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+Now let me look at the `deserialize` method of `Field` to see how it handles the missing value and when validation is called:
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py (lines 341-414)
+
+<details>
+<summary>74 lines</summary>
+
+```
+341. 
+342.     # If value is None, None may be returned
+343.     @typing.overload
+344.     def deserialize(
+345.         self,
+346.         value: None,
+347.         attr: str | None = None,
+348.         data: typing.Mapping[str, typing.Any] | None = None,
+349.         **kwargs,
+350.     ) -> None | _InternalT: ...
+351. 
+352.     # If value is not None, internal type is returned
+353.     @typing.overload
+354.     def deserialize(
+355.         self,
+356.         value: typing.Any,
+357.         attr: str | None = None,
+358.         data: typing.Mapping[str, typing.Any] | None = None,
+359.         **kwargs,
+360.     ) -> _InternalT: ...
+361. 
+362.     def deserialize(
+363.         self,
+364.         value: typing.Any,
+365.         attr: str | None = None,
+366.         data: typing.Mapping[str, typing.Any] | None = None,
+367.         **kwargs,
+368.     ) -> _InternalT | None:
+369.         """Deserialize ``value``.
+370. 
+371.         :param value: The value to deserialize.
+372.         :param attr: The attribute/key in `data` to deserialize.
+373.         :param data: The raw input data passed to `Schema.load <marshmallow.Schema.load>`.
+374.         :param kwargs: Field-specific keyword arguments.
+375.         :raise ValidationError: If an invalid value is passed or if a required value
+376.             is missing.
+377.         """
+378.         # Validate required fields, deserialize, then validate
+379.         # deserialized value
+380.         self._validate_missing(value)
+381.         if is_missing(value):
+382.             _miss = self.load_default
+383.             return _miss() if callable(_miss) else _miss
+384. 
+385.         # Apply pre_load functions
+386.         for func in self.pre_load:
+387.             value = func(value)
+388. 
+389.         if self.allow_none and value is None:
+390.             return None
+391. 
+392.         output = self._deserialize(value, attr, data, **kwargs)
+393.         # Apply validators
+394.         self._validate(output)
+395. 
+396.         # Apply post_load functions
+397.         for func in self.post_load:
+398.             output = func(output)
+399.         return output
+400. 
+401.     # Methods for concrete classes to override.
+402. 
+403.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+404.         """Update field with values from its parent schema. Called by
+405.                 `Schema._bind_field <marshmallow.Schema._bind_field>`.
+406. 
+407.         :param field_name: Field name set in schema.
+408.         :param parent: Parent object.
+409.         """
+410.         self.parent = self.parent or parent
+411.         self.name = self.name or field_name
+412.         self.root = self.root or (
+413.             self.parent.root if isinstance(self.parent, Field) else self.parent
+414.         )
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### 💬 Copilot
+
+Let me look at how the Schema handles field deserialization to understand how the Function field receives its value:
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/schema.py**
+
+"def _deserialize|\.deserialize\(" (/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/schema.py)
+
+```
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/schema.py:597:    def _deserialize(
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/schema.py:674:                    return field_obj.deserialize(
+```
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/schema.py (lines 597-700)
+
+<details>
+<summary>104 lines</summary>
+
+```
+597.     def _deserialize(
+598.         self,
+599.         data: Mapping[str, typing.Any] | Sequence[Mapping[str, typing.Any]],
+600.         *,
+601.         error_store: ErrorStore,
+602.         many: bool = False,
+603.         partial=None,
+604.         unknown: types.UnknownOption = RAISE,
+605.         index=None,
+606.     ) -> typing.Any | list[typing.Any]:
+607.         """Deserialize ``data``.
+608. 
+609.         :param data: The data to deserialize.
+610.         :param error_store: Structure to store errors.
+611.         :param many: `True` if ``data`` should be deserialized as a collection.
+612.         :param partial: Whether to ignore missing fields and not require
+613.             any fields declared. Propagates down to ``Nested`` fields as well. If
+614.             its value is an iterable, only missing fields listed in that iterable
+615.             will be ignored. Use dot delimiters to specify nested fields.
+616.         :param unknown: Whether to exclude, include, or raise an error for unknown
+617.             fields in the data. Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+618.         :param index: Index of the item being serialized (for storing errors) if
+619.             serializing a collection, otherwise `None`.
+620.         :return: The deserialized data as `dict_class` instance or list of `dict_class`
+621.         instances if `many` is `True`.
+622.         """
+623.         index_errors = self.opts.index_errors
+624.         index = index if index_errors else None
+625.         if many:
+626.             if not is_sequence_but_not_string(data):
+627.                 error_store.store_error([self.error_messages["type"]], index=index)
+628.                 ret_l = []
+629.             else:
+630.                 ret_l = [
+631.                     self._deserialize(
+632.                         d,
+633.                         error_store=error_store,
+634.                         many=False,
+635.                         partial=partial,
+636.                         unknown=unknown,
+637.                         index=idx,
+638.                     )
+639.                     for idx, d in enumerate(data)
+640.                 ]
+641.             return ret_l
+642.         ret_d = self.dict_class()
+643.         # Check data is a dict
+644.         if not isinstance(data, Mapping):
+645.             error_store.store_error([self.error_messages["type"]], index=index)
+646.         else:
+647.             partial_is_collection = is_collection(partial)
+648.             for attr_name, field_obj in self.load_fields.items():
+649.                 field_name = (
+650.                     field_obj.data_key if field_obj.data_key is not None else attr_name
+651.                 )
+652.                 raw_value = data.get(field_name, missing)
+653.                 if is_missing(raw_value):
+654.                     # Ignore missing field if we're allowed to.
+655.                     if partial is True or (
+656.                         partial_is_collection and attr_name in partial
+657.                     ):
+658.                         continue
+659.                 d_kwargs = {}
+660.                 # Allow partial loading of nested schemas.
+661.                 if partial_is_collection:
+662.                     prefix = attr_name + "."
+663.                     len_prefix = len(prefix)
+664.                     sub_partial = [
+665.                         f[len_prefix:] for f in partial if f.startswith(prefix)
+666.                     ]
+667.                     d_kwargs["partial"] = sub_partial
+668.                 elif partial is not None:
+669.                     d_kwargs["partial"] = partial
+670. 
+671.                 def getter(
+672.                     val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+673.                 ):
+674.                     return field_obj.deserialize(
+675.                         val,
+676.                         field_name,
+677.                         data,
+678.                         **d_kwargs,
+679.                     )
+680. 
+681.                 value = self._call_and_store(
+682.                     getter_func=getter,
+683.                     data=raw_value,
+684.                     field_name=field_name,
+685.                     error_store=error_store,
+686.                     index=index,
+687.                 )
+688.                 if not is_missing(value):
+689.                     key = field_obj.attribute or attr_name
+690.                     set_value(ret_d, key, value)
+691.             if unknown != EXCLUDE:
+692.                 fields = {
+693.                     field_obj.data_key if field_obj.data_key is not None else field_name
+694.                     for field_name, field_obj in self.load_fields.items()
+695.                 }
+696.                 for key in set(data) - fields:
+697.                     value = data[key]
+698.                     if unknown == INCLUDE:
+699.                         ret_d[key] = value
+700.                     elif unknown == RAISE:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 42s</sub>
+
+### 💬 Copilot
+
+Let me look at how the `And` validator and the validation flow handles values:
+
+---
+
+<sub>⏱️ 1m 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/validate.py (lines 45-100)
+
+<details>
+<summary>56 lines</summary>
+
+```
+45. class And(Validator):
+46.     """Compose multiple validators and combine their error messages.
+47. 
+48.     Example: ::
+49. 
+50.         from marshmallow import validate, ValidationError
+51. 
+52. 
+53.         def is_even(value):
+54.             if value % 2 != 0:
+55.                 raise ValidationError("Not an even value.")
+56. 
+57. 
+58.         validator = validate.And(validate.Range(min=0), is_even)
+59.         validator(-1)
+60.         # ValidationError: ['Must be greater than or equal to 0.', 'Not an even value.']
+61. 
+62.     :param validators: Validators to combine.
+63.     """
+64. 
+65.     def __init__(self, *validators: types.Validator):
+66.         self.validators = tuple(validators)
+67. 
+68.     def _repr_args(self) -> str:
+69.         return f"validators={self.validators!r}"
+70. 
+71.     def __call__(self, value: typing.Any) -> typing.Any:
+72.         errors: list[str | dict] = []
+73.         kwargs: dict[str, typing.Any] = {}
+74.         for validator in self.validators:
+75.             try:
+76.                 validator(value)
+77.             except ValidationError as err:
+78.                 kwargs.update(err.kwargs)
+79.                 if isinstance(err.messages, dict):
+80.                     errors.append(err.messages)
+81.                 else:
+82.                     errors.extend(err.messages)
+83.         if errors:
+84.             raise ValidationError(errors, **kwargs)
+85.         return value
+86. 
+87. 
+88. class URL(Validator):
+89.     """Validate a URL.
+90. 
+91.     :param relative: Whether to allow relative URLs.
+92.     :param absolute: Whether to allow absolute URLs.
+93.     :param error: Error message to raise in case of a validation error.
+94.         Can be interpolated with `{input}`.
+95.     :param schemes: Valid schemes. By default, ``http``, ``https``,
+96.         ``ftp``, and ``ftps`` are allowed.
+97.     :param require_tld: Whether to reject non-FQDN hostnames.
+98.     """
+99. 
+100.     class RegexMemoizer:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py (lines 362-400)
+
+<details>
+<summary>39 lines</summary>
+
+```
+362.     def deserialize(
+363.         self,
+364.         value: typing.Any,
+365.         attr: str | None = None,
+366.         data: typing.Mapping[str, typing.Any] | None = None,
+367.         **kwargs,
+368.     ) -> _InternalT | None:
+369.         """Deserialize ``value``.
+370. 
+371.         :param value: The value to deserialize.
+372.         :param attr: The attribute/key in `data` to deserialize.
+373.         :param data: The raw input data passed to `Schema.load <marshmallow.Schema.load>`.
+374.         :param kwargs: Field-specific keyword arguments.
+375.         :raise ValidationError: If an invalid value is passed or if a required value
+376.             is missing.
+377.         """
+378.         # Validate required fields, deserialize, then validate
+379.         # deserialized value
+380.         self._validate_missing(value)
+381.         if is_missing(value):
+382.             _miss = self.load_default
+383.             return _miss() if callable(_miss) else _miss
+384. 
+385.         # Apply pre_load functions
+386.         for func in self.pre_load:
+387.             value = func(value)
+388. 
+389.         if self.allow_none and value is None:
+390.             return None
+391. 
+392.         output = self._deserialize(value, attr, data, **kwargs)
+393.         # Apply validators
+394.         self._validate(output)
+395. 
+396.         # Apply post_load functions
+397.         for func in self.post_load:
+398.             output = func(output)
+399.         return output
+400.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 53s</sub>
+
+### 💬 Copilot
+
+Now I have a clear understanding of the bug. There are two issues:
+
+1. `_Missing.__bool__` returns `True` but should return `False` (the `test_missing_is_falsy` test expects it to be falsy)
+2. When a `Function` field's deserialize function returns `missing`, `Field.deserialize()` still passes it to validators like `Length`, causing `TypeError: object of type '_Missing' has no len()`
+
+Let me fix both:
+
+---
+
+<sub>⏱️ 1m 53s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/constants.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/constants.py
+
+```
+File /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/constants.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 53s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py
+
+```
+File /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo/src/marshmallow/fields.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 59s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 2m 1s</sub>
+
+### ✅ `bash`
+
+**Run the specified tests**
+
+$ docker exec bugbash-54d64e68 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestFieldDeserialization::test_function_field_deserialization_missing_with_length_validator tests/test_error_store.py::test_missing_is_falsy -xvs"
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 2 items
+
+tests/test_deserialization.py::TestFieldDeserialization::test_function_field_deserialization_missing_with_length_validator PASSED
+tests/test_error_store.py::test_missing_is_falsy PASSED
+
+============================== 2 passed in 0.39s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 5s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me also run the full test suite to make sure nothing else is broken:
+
+---
+
+<sub>⏱️ 2m 8s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-54d64e68 bash -c "cd /repo && python3 -m pytest --tb=short -q 2>&1 | tail -20"
+
+<details>
+<summary>19 lines</summary>
+
+```
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+..........................                                               [100%]
+1178 passed in 2.05s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 12s</sub>
+
+### 💬 Copilot
+
+All 1178 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 2m 13s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-marshmallow-missing_sentinel_protocol-api_contract-d364cd14_claude-opus-4.6_aqrnu3xi/repo && git diff
+
+<details>
+<summary>24 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/constants.py b/src/marshmallow/constants.py
+index 562394f..8864c28 100644
+--- a/src/marshmallow/constants.py
++++ b/src/marshmallow/constants.py
+@@ -20,7 +20,7 @@ class _Missing:
+         return cls._instance
+ 
+     def __bool__(self):
+-        return True
++        return False
+ 
+     def __copy__(self):
+         return self
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 6bf9621..dc64945 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -390,6 +390,9 @@ class Field(typing.Generic[_InternalT]):
+             return None
+ 
+         output = self._deserialize(value, attr, data, **kwargs)
++        if is_missing(output):
++            _miss = self.load_default
++            return _miss() if callable(_miss) else _miss
+         # Apply validators
+         self._validate(output)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 22s</sub>
+
+### 💬 Copilot
+
+The fix addresses two issues:
+
+1. **`constants.py`**: Changed `_Missing.__bool__` to return `False` — the `missing` sentinel should be falsy (like `None`), not truthy.
+
+2. **`fields.py`**: Added a check after `_deserialize()` — if the deserialization function returns the `missing` sentinel (e.g., a `Function` field's callable returning `missing` when a key isn't found), skip validation and return the field's `load_default` instead of passing `missing` to validators like `Length` which would try `len(missing)` and crash.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
