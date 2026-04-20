@@ -385,11 +385,15 @@ class Field(typing.Generic[_InternalT]):
         # Apply pre_load functions
         for func in self.pre_load:
             value = func(value)
+        if is_missing(value):
+            return value
 
         if self.allow_none and value is None:
             return None
 
         output = self._deserialize(value, attr, data, **kwargs)
+        if is_missing(output):
+            return output
         # Apply validators
         self._validate(output)
 
