@@ -390,8 +390,9 @@ class Field(typing.Generic[_InternalT]):
             return None
 
         output = self._deserialize(value, attr, data, **kwargs)
-        # Apply validators
-        self._validate(output)
+        # Apply validators (skip if _deserialize returned the missing sentinel)
+        if not is_missing(output):
+            self._validate(output)
 
         # Apply post_load functions
         for func in self.post_load:

@@ -20,7 +20,7 @@ class _Missing:
         return cls._instance
 
     def __bool__(self):
-        return True
+        return False
 
     def __copy__(self):
         return self
